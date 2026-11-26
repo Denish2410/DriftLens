@@ -1,0 +1,63 @@
+# Local stack: PostgreSQL, Redis, API, background worker and frontend.
+# Usage: cp .env.example .env  (set DRIFTLENS_SECRET_KEY)  &&  docker compose up --build
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: driftlens
+      POSTGRES_PASSWORD: driftlens
+      POSTGRES_DB: driftlens
+    volumes: [pgdata:/var/lib/postgresql/data]
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U driftlens"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    env_file: [{ path: .env, required: false }]
+    environment:
+      DRIFTLENS_DATABASE_URL: postgresql+psycopg://driftlens:driftlens@postgres:5432/driftlens
+      DRIFTLENS_REDIS_URL: redis://redis:6379/0
+      DRIFTLENS_JOB_BACKEND: rq
+      DRIFTLENS_CORS_ORIGINS: '["http://localhost:5173"]'
+    volumes: [storage:/data/storage]
+    ports: ["8000:8000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  worker:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    env_file: [{ path: .env, required: false }]
+    environment:
+      DRIFTLENS_DATABASE_URL: postgresql+psycopg://driftlens:driftlens@postgres:5432/driftlens
+      DRIFTLENS_REDIS_URL: redis://redis:6379/0
+      DRIFTLENS_JOB_BACKEND: rq
+    command: ["rq", "worker", "driftlens", "--url", "redis://redis:6379/0", "--with-scheduler"]
+    volumes: [storage:/data/storage]
+    depends_on:
+      api: { condition: service_started }
+    deploy:
+      resources:
+        limits: { cpus: "2", memory: 4g }
+
+  frontend:
+    build: { context: frontend }
+    environment:
+      VITE_API_URL: http://localhost:8000/api/v1
+    ports: ["5173:80"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
+  storage:
