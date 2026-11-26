@@ -5,7 +5,7 @@ Last updated: 2026-11-27. Status values: **done** (implemented and tested),
 
 | Milestone | Status | Notes |
 |---|---|---|
-| M1 Foundation | done | FastAPI app, validated config, PostgreSQL + Alembic, structured logging, error handling, health/readiness, Dockerfiles, compose, dev container, CI. Docker images are built in CI only. |
+| M1 Foundation | done | FastAPI app, validated config, PostgreSQL + Alembic, structured logging, error handling, health/readiness, Dockerfiles (built and import-checked in CI), compose, dev container, CI. The full compose stack has not been run end to end. |
 | M2 Auth and registry | done | Registration, login/refresh/logout with token revocation, settings, password change, projects with confirmed deletion, isolation tests, model registry with metadata-only and internal versions, explicit promotion. |
 | M3 Dataset studio | done | CSV/JSON upload with limits, versioning, checksums, schema inference/diff, profiling, column roles, demo data; data quality engine. |
 | M4 Drift engine | done | 12 two-sample detectors, 3 streaming detectors, correction, voting, history. |
@@ -22,7 +22,7 @@ Last updated: 2026-11-27. Status values: **done** (implemented and tested),
 | M15 SDK and reporting | done | Stdlib SDK with tests and example; idempotent ingestion, label matching, redaction, rate limit; JSON/CSV/HTML reports. PDF via browser print. |
 | M16 Frontend | done | All 27 required screens wired to real APIs (the model-versions route shares the model detail page); Vitest unit tests; Playwright E2E passing locally. Route-level code splitting not done. |
 | M17 Security and QA | done | Threat review in SECURITY.md; isolation, upload, CSV-injection and artifact-safety tests; dependency audits in CI. |
-| M18 Release | partial | Documentation complete; `v0.1.0` tag pending a green CI run on the final commit. |
+| M18 Release | done | Documentation complete; CI green on all jobs (Python on PostgreSQL, frontend, Docker image builds); tagged `v0.1.0`. |
 
 ## Test results (latest local run)
 
