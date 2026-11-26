@@ -31,8 +31,8 @@ jobs:
       DRIFTLENS_SECRET_KEY: ci-only-secret-key-that-is-long-enough-123456
       DRIFTLENS_TEST_DATABASE_URL: postgresql+psycopg://driftlens:driftlens@localhost:5432/driftlens_test
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -41,7 +41,7 @@ jobs:
       - name: Ruff lint
         run: ruff check .
       - name: Ruff format check
-        run: ruff format --check ml_engine backend
+        run: ruff format --check .
       - name: Tests
         run: pytest --cov=ml_engine --cov=app --cov-report=term-missing
       - name: Dependency audit
