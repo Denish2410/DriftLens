@@ -123,6 +123,33 @@ def create_demo(
     return dv
 
 
+@router.get("/versions/all")
+def all_versions(project: OwnedProject, db: DB) -> list[dict[str, Any]]:
+    """Every dataset version in the project (newest first) for selectors."""
+    rows = db.execute(
+        select(DatasetVersion, Dataset.name, Dataset.role)
+        .join(Dataset, Dataset.id == DatasetVersion.dataset_id)
+        .where(Dataset.project_id == project.id)
+        .order_by(DatasetVersion.id.desc())
+        .limit(500)
+    ).all()
+    return [
+        {
+            "id": dv.id,
+            "dataset_id": dv.dataset_id,
+            "dataset_name": name,
+            "role": role,
+            "version": dv.version,
+            "row_count": dv.row_count,
+            "source": dv.source,
+            "target_column": dv.target_column,
+            "columns": list(dv.schema),
+            "label": f"{name} v{dv.version} ({dv.row_count} rows)",
+        }
+        for dv, name, role in rows
+    ]
+
+
 @router.get("/{dataset_id}", response_model=DatasetOut)
 def get_one(dataset_id: int, project: OwnedProject, db: DB) -> Dataset:
     return get_dataset(db, dataset_id, project.id)
