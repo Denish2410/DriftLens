@@ -67,3 +67,17 @@ jobs:
       - run: npm run build
       - name: Dependency audit
         run: npm audit --omit=dev --audit-level=high || echo "::warning::npm audit reported issues"
+
+  docker:
+    name: Docker images build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build API/worker image
+        run: docker build -f backend/Dockerfile -t driftlens-api:ci .
+      - name: Build frontend image
+        run: docker build -t driftlens-frontend:ci frontend
+      - name: API image imports the application
+        run: >
+          docker run --rm -e DRIFTLENS_SECRET_KEY=ci-only-secret-key-that-is-long-enough-123456
+          driftlens-api:ci python -c "from app.main import app; print(app.title)"
