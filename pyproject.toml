@@ -51,8 +51,8 @@ where = [".", "backend"]
 include = ["ml_engine*", "app*"]
 
 [tool.pytest.ini_options]
-pythonpath = [".", "backend"]
-testpaths = ["ml_engine/tests", "backend/tests"]
+pythonpath = [".", "backend", "sdk"]
+testpaths = ["ml_engine/tests", "backend/tests", "sdk/tests"]
 addopts = "-ra --strict-markers"
 markers = [
   "slow: long-running statistical or training tests",
