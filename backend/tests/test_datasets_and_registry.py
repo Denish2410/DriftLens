@@ -144,3 +144,23 @@ def test_no_model_file_upload_endpoint(client):
         body = json.dumps(ops)
         if "/models" in path:
             assert "multipart/form-data" not in body, path
+
+
+def test_project_wide_version_listings(client, user, project):
+    pid = project["id"]
+    did = _ds(client, user, pid, "lst")
+    upload_csv(client, user, pid, did, "a,b\n1,2\n")
+    m = client.post(
+        f"/api/v1/projects/{pid}/models",
+        json={"name": "lm", "task": "regression"},
+        headers=hdr(user),
+    ).json()
+    client.post(
+        f"/api/v1/projects/{pid}/models/{m['id']}/versions",
+        json={"version": "1", "features": ["a"]},
+        headers=hdr(user),
+    )
+    dvs = client.get(f"/api/v1/projects/{pid}/datasets/versions/all", headers=hdr(user)).json()
+    assert dvs[0]["dataset_name"] == "lst" and dvs[0]["columns"] == ["a", "b"]
+    mvs = client.get(f"/api/v1/projects/{pid}/models/versions/all", headers=hdr(user)).json()
+    assert mvs[0]["label"] == "lm 1 (metadata-only)"
