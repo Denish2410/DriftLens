@@ -129,9 +129,7 @@ def recommend(ev: Evidence) -> list[dict[str, Any]]:
                     "collect_labels",
                     "medium",
                     "Collect ground-truth labels",
-                    [
-                        f"{len(ev.drifted_features)} features drifted; performance unmeasured"
-                    ],
+                    [f"{len(ev.drifted_features)} features drifted; performance unmeasured"],
                     "Prioritise labelling recent predictions to measure real performance.",
                     "Turns drift signals into a verified performance assessment.",
                     ["Drift may or may not affect accuracy."],
