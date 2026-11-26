@@ -13,7 +13,7 @@ authors = [{ name = "Denish Ahalpara" }]
 dependencies = [
   "fastapi>=0.110",
   "uvicorn[standard]>=0.29",
-  "pydantic>=2.6",
+  "pydantic[email]>=2.6",
   "pydantic-settings>=2.2",
   "sqlalchemy>=2.0",
   "alembic>=1.13",
@@ -67,7 +67,7 @@ extend-exclude = ["backend/migrations/versions"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "N", "S", "SIM", "RUF"]
-ignore = ["S101", "B008", "RUF012"]
+ignore = ["S101", "B008", "RUF012", "N818"]
 
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["S", "N802", "N806"]
