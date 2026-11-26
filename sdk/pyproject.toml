@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "driftlens-sdk"
+version = "0.1.0"
+description = "Send predictions and delayed labels to a DriftLens server (stdlib only)."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["driftlens_sdk*"]
