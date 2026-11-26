@@ -54,6 +54,32 @@ def register_model(body: ModelIn, project: OwnedProject, user: CurrentUser, db: 
     return model
 
 
+@router.get("/versions/all")
+def all_versions(project: OwnedProject, db: DB) -> list[dict[str, Any]]:
+    """Every model version in the project (newest first) for selectors."""
+    rows = db.execute(
+        select(ModelVersion, MLModel.name, MLModel.task)
+        .join(MLModel, MLModel.id == ModelVersion.model_id)
+        .where(MLModel.project_id == project.id)
+        .order_by(ModelVersion.id.desc())
+        .limit(500)
+    ).all()
+    return [
+        {
+            "id": mv.id,
+            "model_id": mv.model_id,
+            "model_name": name,
+            "task": task,
+            "version": mv.version,
+            "source": mv.source,
+            "features": mv.features,
+            "target_column": mv.target_column,
+            "label": f"{name} {mv.version} ({mv.source.replace('_', '-')})",
+        }
+        for mv, name, task in rows
+    ]
+
+
 @router.get("/{model_id}", response_model=ModelOut)
 def get_one(model_id: int, project: OwnedProject, db: DB) -> MLModel:
     return get_model(db, model_id, project.id)
