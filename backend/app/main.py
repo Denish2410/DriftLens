@@ -12,6 +12,7 @@ from app.api.v1 import (
     analyses,
     auth,
     datasets,
+    estimation,
     experiments,
     health,
     incidents,
@@ -64,7 +65,17 @@ def create_app() -> FastAPI:
     install_error_handlers(app)
     prefix = settings.api_prefix
     app.include_router(health.router, prefix=prefix)
-    for module in (auth, projects, models, datasets, analyses, experiments, incidents, reports):
+    for module in (
+        auth,
+        projects,
+        models,
+        datasets,
+        analyses,
+        estimation,
+        experiments,
+        incidents,
+        reports,
+    ):
         app.include_router(module.router, prefix=prefix)
     app.include_router(analyses.catalog, prefix=prefix)
     app.include_router(ingestion.ingest, prefix=prefix)
