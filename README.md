@@ -17,6 +17,7 @@ undefined metrics and unmeasured experiments are shown as missing, never estimat
 |---|---|
 | Drift detection | KS, PSI, Wasserstein, Jensen-Shannon, Hellinger (numerical); chi-square with Cochran's rule, JS, total variation, unseen categories (categorical); PCA reconstruction, MMD permutation test, classifier two-sample test (multivariate); ADWIN, Page-Hinkley, DDM (streaming). Benjamini-Hochberg / Bonferroni correction, effect sizes kept separate from p-values. |
 | Performance | Accuracy, precision, recall, F1, ROC-AUC, PR-AUC, log loss, Brier, calibration error, confusion matrix; MAE, MSE, RMSE, R², MAPE (only when defined). Windowed, subgroup and reference comparisons; delayed labels. |
+| Label-free estimation | Estimated accuracy for binary classifiers from probabilities calibrated on held-out reference data (Platt / isotonic), with sampling interval and calibration allowance reported separately, shift warnings, and explicit ESTIMATED / unavailable labelling. Validated against measured accuracy on the demo datasets ([method and results](docs/PERFORMANCE_ESTIMATION.md)). |
 | Data quality | Schema inference and diff, missing/infinite/out-of-range values, outliers, unseen categories, constant features, duplicates, freshness, categorised as pipeline failure vs degradation. |
 | Simulation lab | 10 label-aware perturbations, sudden/gradual/incremental/recurring schedules, genuine concept-drift streams (SEA, rotating hyperplane, fraud tactic switch). |
 | Stress testing | Severity sweeps with repeated trials and real inference, CI per cell, oracle relabelling when perturbations invalidate labels. |
@@ -97,11 +98,11 @@ Detector Arena results and their caveats are in [docs/DETECTOR_BENCHMARKS.md](do
 
 | Suite | Result (latest local run) |
 |---|---|
-| ML engine unit tests (`ml_engine/tests`) | 178 passed |
-| Backend API/integration tests on PostgreSQL 16 (`backend/tests`) | 39 passed |
+| ML engine unit tests (`ml_engine/tests`) | 211 passed |
+| Backend API/integration tests on PostgreSQL 16 (`backend/tests`) | 48 passed |
 | SDK tests (`sdk/tests`) | 4 passed |
-| Frontend unit tests (Vitest) | 13 passed |
-| Browser end-to-end workflow (Playwright, real API + PostgreSQL) | 1 passed |
+| Frontend unit tests (Vitest) | 18 passed |
+| Browser end-to-end workflows (Playwright, real API + PostgreSQL) | 2 passed |
 
 CI (GitHub Actions) runs Ruff, the Python suites against PostgreSQL, ESLint, TypeScript,
 Vitest, the production build and dependency audits. See [docs/TESTING.md](docs/TESTING.md).
@@ -110,7 +111,7 @@ Vitest, the production build and dependency audits. See [docs/TESTING.md](docs/T
 
 [Project overview](docs/PROJECT_OVERVIEW.md) · [Architecture](docs/ARCHITECTURE.md) ·
 [ER diagram](docs/ER_DIAGRAM.md) · [API reference](docs/API_REFERENCE.md) ·
-[Drift theory](docs/DRIFT_THEORY.md) · [Statistical methods](docs/STATISTICAL_METHODS.md) ·
+[Drift theory](docs/DRIFT_THEORY.md) · [Performance estimation](docs/PERFORMANCE_ESTIMATION.md) · [Statistical methods](docs/STATISTICAL_METHODS.md) ·
 [Model registry](docs/MODEL_REGISTRY.md) · [Stress testing](docs/STRESS_TESTING.md) ·
 [Failure boundaries](docs/FAILURE_BOUNDARIES.md) · [Explainability](docs/EXPLAINABILITY.md) ·
 [Detector benchmarks](docs/DETECTOR_BENCHMARKS.md) · [Dataset card](docs/DATASET_CARD.md) ·
