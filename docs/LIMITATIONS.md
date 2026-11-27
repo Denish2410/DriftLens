@@ -8,8 +8,10 @@ Honest boundaries of the current implementation.
   executed; ONNX adapters are not implemented. External models are monitored through
   ingested predictions (metadata-only versions). Stress tests, explanations and
   retraining comparisons require models trained inside DriftLens.
-* **Performance estimation without labels is not implemented.** When labels are
-  missing, measured performance is reported as unavailable; no estimate is substituted.
+* **Label-free estimation covers binary accuracy only** and depends on calibration
+  holding in production. Executed validation shows it fails under label (prevalence)
+  shift and concept drift, sometimes without any warning (docs/PERFORMANCE_ESTIMATION.md).
+  Estimated precision, recall, F1, multiclass and regression estimation are not implemented.
 * **SHAP summaries cover binary classifiers and regressors.** Multiclass models get
   permutation importance only.
 * **PDF export** relies on the browser's print-to-PDF of the HTML report.
