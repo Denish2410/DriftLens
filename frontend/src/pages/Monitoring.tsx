@@ -1,6 +1,6 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { api, errorMessage } from "../api/client";
 import { GroupedBarChart, LineSeriesChart } from "../components/charts";
 import { Badge, Button, Card, EmptyState, ErrorState, Field, Input, PageHeader, Select, Spinner, Table, useToast } from "../components/ui";
@@ -196,7 +196,9 @@ export function PerformancePage() {
 
   return (
     <>
-      <PageHeader title="Performance monitoring" description="Measured metrics require ground-truth labels. Rows without labels are excluded and counted; prediction drift is shown separately and never treated as degradation." />
+      <PageHeader title="Performance monitoring" description="Measured metrics require ground-truth labels. Rows without labels are excluded and counted; prediction drift is shown separately and never treated as degradation." actions={
+        <Link to={`/p/${pid}/performance/estimated`} className="text-sm text-indigo-600">Labels not in yet? Estimated performance →</Link>
+      } />
       <div className="grid gap-6 lg:grid-cols-4">
         <div className="space-y-6">
           <Card title="Evaluate">
