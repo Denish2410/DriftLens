@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { AppLayout } from "./layouts/AppLayout";
 import { DocsPage, SettingsPage } from "./pages/Account";
 import { DatasetDetail, DatasetStudio } from "./pages/Datasets";
+import { EstimatedPerformancePage } from "./pages/Estimation";
 import { ExperimentDetail, ExperimentHistory, VulnerabilityExplorer } from "./pages/Experiments";
 import { DetectorArena, ExplainabilityLab, ForecastingLab, RetrainingStudio, SimulationLab, StressLab } from "./pages/Labs";
 import { ModelDetail, ModelRegistry } from "./pages/Models";
@@ -30,6 +31,7 @@ export function App() {
           <Route path="datasets/:datasetId" element={<DatasetDetail />} />
           <Route path="drift" element={<DriftExplorer />} />
           <Route path="performance" element={<PerformancePage />} />
+          <Route path="performance/estimated" element={<EstimatedPerformancePage />} />
           <Route path="quality" element={<DataQualityPage />} />
           <Route path="simulation" element={<SimulationLab />} />
           <Route path="stress" element={<StressLab />} />
