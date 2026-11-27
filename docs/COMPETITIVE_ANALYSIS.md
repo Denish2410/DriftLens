@@ -9,7 +9,7 @@ check each project's current docs before relying on a specific claim.
 | Univariate drift tests and distances | Yes, many | Yes | Yes | Yes (5 numerical, 4 categorical) |
 | Multivariate drift | Partial | Yes (PCA reconstruction, domain classifier) | Yes (MMD, LSDD, classifier, learned kernels) | Yes (PCA reconstruction, MMD, classifier two-sample) |
 | Online / streaming detectors | Limited | No | Yes (online MMD/LSDD, CVM) | ADWIN, Page-Hinkley, DDM |
-| Performance estimation without labels | No | Yes (CBPE, DLE) - a key strength | No | **Not implemented** |
+| Performance estimation without labels | No | Yes (CBPE, DLE) - a key strength | No | Accuracy only, confidence-based, for calibrated binary classifiers |
 | Reports and dashboards | Yes, mature | Yes | Library only | Web app + JSON/CSV/HTML reports |
 | Controlled stress testing with severity sweeps | Not a focus | Not a focus | Not a focus | Yes, with label-validity handling |
 | Failure-boundary intervals and vulnerability heatmaps | No | No | No | Yes (proposed differentiator) |
