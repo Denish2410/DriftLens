@@ -277,6 +277,7 @@ def create_estimate(
         )
         if r
     ]
+    reasons = list(dict.fromkeys(reasons))  # dataset and profile may share a reason
     interval = result.get("interval") or [None, None]
     est = PerformanceEstimate(
         project_id=project.id,
