@@ -225,3 +225,71 @@ export interface PerturbationInfo {
   supports_row_severity: boolean;
   description: string;
 }
+
+export interface ReliabilityBin {
+  lower: number;
+  upper: number;
+  count: number;
+  mean_predicted: number | null;
+  observed_rate: number | null;
+}
+
+export interface CalibrationProfile {
+  id: number;
+  model_version_id: number;
+  dataset_version_id: number | null;
+  status: "ok" | "unavailable";
+  method: string;
+  quality: "good" | "acceptable" | "poor" | null;
+  threshold: number;
+  seed: number;
+  reference_rows: number;
+  leakage_guard: { strategy?: string; detail?: string; rows?: number };
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  profile: Record<string, any>;
+  reportable: boolean;
+  non_reportable_reason: string | null;
+  created_at: string;
+}
+
+export interface EstimateResult {
+  kind: "estimated" | "unavailable";
+  metric: string;
+  value: number | null;
+  reason?: string;
+  n?: number;
+  sampling_interval?: [number, number];
+  calibration_allowance?: number;
+  interval?: [number, number];
+  confidence_level?: number;
+  predicted_positive_rate?: number;
+  expected_positive_rate?: number;
+  expected_confusion?: Record<string, number>;
+  shift_checks?: Record<string, number>;
+  calibration?: Record<string, string | number>;
+  assumptions?: string[];
+  warnings?: string[];
+}
+
+export interface PerformanceEstimate {
+  id: number;
+  model_version_id: number;
+  calibration_profile_id: number | null;
+  source: "dataset_version" | "ingested";
+  dataset_version_id: number | null;
+  window_start: string | null;
+  window_end: string | null;
+  metric: string;
+  kind: "estimated" | "unavailable";
+  value: number | null;
+  interval_low: number | null;
+  interval_high: number | null;
+  threshold: number;
+  sample_size: number;
+  measured_value: number | null;
+  measured_rows: number;
+  result: EstimateResult;
+  reportable: boolean;
+  non_reportable_reason: string | null;
+  created_at: string;
+}
