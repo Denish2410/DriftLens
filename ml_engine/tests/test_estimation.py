@@ -180,3 +180,12 @@ def test_windowed_estimates_with_partial_labels(rng):
     assert len(rows) == 6
     assert rows[0]["measured_accuracy"] is not None and rows[-1]["measured_accuracy"] is None
     assert all(r["estimate"]["kind"] == "estimated" for r in rows)
+
+
+def test_relative_prevalence_check_for_rare_classes(rng):
+    prof = profile(rng, a=0.3, b=9.0)  # ~3% positives in reference
+    s, _ = world(rng, 6000, a=0.6, b=9.0)  # expected positive rate roughly doubles
+    est = estimate_accuracy(s, prof)
+    assert est["shift_checks"]["prevalence_ratio"] > 1.5
+    assert abs(est["shift_checks"]["prevalence_shift"]) < 0.05  # absolute check alone misses it
+    assert any("label shift" in w for w in est["warnings"])
