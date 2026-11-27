@@ -4,6 +4,20 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Label-free accuracy estimation for calibrated binary classifiers: Platt / isotonic
+  calibration fitted and validated on disjoint held-out reference data, separate sampling
+  and calibration-allowance intervals, label- and score-shift warnings, windowed
+  estimates, demo validation against measured accuracy, API endpoints with reportability
+  flags, and an Estimated performance page.
+
+### Fixed
+
+- Tablet-width horizontal overflow on the estimation page (found by the responsive E2E test).
+
 ## [0.1.0] - 2026-11-27
 
 ### Added
