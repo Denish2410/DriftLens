@@ -4,11 +4,11 @@
 
 | Suite | Command | Scope | Latest local result |
 |---|---|---|---|
-| ML engine | `pytest ml_engine/tests` | every detector vs reference implementations, metrics, simulation reproducibility, stress tests, boundaries, vulnerability maps, arena, forecasting, explainability, recommendations | 178 passed |
-| Backend | `pytest backend/tests` | auth lifecycle, project isolation, uploads and validation, registry, drift/quality/performance analyses, incidents, experiments end-to-end, ingestion, recovery | 39 passed |
+| ML engine | `pytest ml_engine/tests` | every detector vs reference implementations, metrics, calibration and label-free estimation (calibrated / over- / under-confident scores, imbalance, invalid inputs, label shift, concept drift, thresholds, estimated vs measured on demo data), simulation, stress tests, boundaries, vulnerability maps, arena, forecasting, explainability, recommendations | 211 passed |
+| Backend | `pytest backend/tests` | auth lifecycle, project isolation, uploads and validation, registry, drift/quality/performance analyses, incidents, experiments end-to-end, ingestion, recovery, calibration profiles (training hold-out guard), estimates from datasets and ingested windows, reportability, unavailable states | 48 passed |
 | SDK | `pytest sdk/tests` | batching, exclusion, labels, silent failure | 4 passed |
-| Frontend unit | `npm test` (in `frontend/`) | API client (errors, refresh, uploads), UI states, login errors, formatting | 13 passed |
-| Browser E2E | `npx playwright test` (in `frontend/`) | register → demo data → train → stress test → vulnerability map → report through the real UI, API and PostgreSQL | 1 passed |
+| Frontend unit | `npm test` (in `frontend/`) | API client (errors, refresh, uploads), UI states, login errors, formatting, ESTIMATED labelling and unavailable estimates | 18 passed |
+| Browser E2E | `npx playwright test` (in `frontend/`) | register → demo data → train → stress test → vulnerability map → report; and calibrate → estimate → inspect at 1280, 820 and 390 px widths with a no-horizontal-overflow check | 2 passed |
 
 Run everything Python with `pytest` from the repository root.
 
@@ -32,7 +32,7 @@ cd frontend && npm run dev &
 CHROME_PATH=/usr/bin/google-chrome npx playwright test   # or `npx playwright install chromium`
 ```
 
-The E2E test found two real UI defects during development, both fixed: checkbox groups
+The responsive estimation E2E test found a 45 px horizontal overflow at tablet width (grid columns not shrinking), now fixed. The first E2E test found two real UI defects during development, both fixed: checkbox groups
 wrapped in a single `<label>` (inaccessible names), and stale model-version lists after
 training finished.
 
