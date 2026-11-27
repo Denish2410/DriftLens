@@ -43,5 +43,7 @@ with a reason.
 
 ## Measured vs estimated
 
-DriftLens currently reports only measured performance. Performance estimation without
-labels is not implemented and is listed in LIMITATIONS.md.
+Measured metrics come only from labels. Label-free accuracy estimates for binary
+classifiers are stored and displayed as a separate kind (`estimated`), with their
+calibration evidence, intervals and warnings, and are never substituted for measured
+values (see PERFORMANCE_ESTIMATION.md).
