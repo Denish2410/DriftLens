@@ -1,6 +1,7 @@
 """ORM entities. Importing this package registers every table on ``Base.metadata``."""
 
 from app.models.dataset import Dataset, DatasetVersion
+from app.models.estimation import CalibrationProfile, PerformanceEstimate
 from app.models.experiment import Experiment, StressTrialRecord, VulnerabilityFinding
 from app.models.incident import (
     AuditEvent,
@@ -25,6 +26,7 @@ __all__ = [
     "Analysis",
     "ApiKey",
     "AuditEvent",
+    "CalibrationProfile",
     "DataQualityIssueRecord",
     "Dataset",
     "DatasetVersion",
@@ -35,6 +37,7 @@ __all__ = [
     "IncidentEvent",
     "MLModel",
     "ModelVersion",
+    "PerformanceEstimate",
     "PerformanceMetricRecord",
     "PredictionEvent",
     "Project",
