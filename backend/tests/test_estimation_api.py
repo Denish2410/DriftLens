@@ -89,6 +89,7 @@ def test_estimate_on_new_data_is_labelled_estimated_with_measured_comparison(cli
     assert est["measured_rows"] == 3000 and est["measured_value"] is not None
     assert abs(est["value"] - est["measured_value"]) < 0.04
     assert est["reportable"] is False
+    assert est["non_reportable_reason"].count("synthetic") == 1  # reasons are not repeated
     assert est["result"]["assumptions"] and "calibration" in est["result"]
     hist = client.get(
         f"/api/v1/projects/{pid}/performance-estimates?model_version_id={mv}", headers=hdr(user)
