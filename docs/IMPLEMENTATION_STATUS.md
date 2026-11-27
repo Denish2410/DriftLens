@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated: 2026-11-27. Status values: **done** (implemented and tested),
+Last updated: 2026-11-28. Status values: **done** (implemented and tested),
 **partial** (implemented with stated gaps), **not started**.
 
 | Milestone | Status | Notes |
@@ -9,7 +9,8 @@ Last updated: 2026-11-27. Status values: **done** (implemented and tested),
 | M2 Auth and registry | done | Registration, login/refresh/logout with token revocation, settings, password change, projects with confirmed deletion, isolation tests, model registry with metadata-only and internal versions, explicit promotion. |
 | M3 Dataset studio | done | CSV/JSON upload with limits, versioning, checksums, schema inference/diff, profiling, column roles, demo data; data quality engine. |
 | M4 Drift engine | done | 12 two-sample detectors, 3 streaming detectors, correction, voting, history. |
-| M5 Performance | done | Classification/regression metrics, windows, subgroups, reference comparison, prediction drift, delayed labels. Performance estimation without labels: not started. |
+| M5 Performance | done | Classification/regression metrics, windows, subgroups, reference comparison, prediction drift, delayed labels. |
+| M19 Label-free estimation | done | Binary accuracy from calibrated confidences: Platt/isotonic calibration on disjoint held-out splits with a training hold-out leakage guard, separate sampling and calibration intervals, shift warnings, windowed estimates, demo validation, API with reportability flags, Estimated performance page. Precision/recall/F1, multiclass and regression estimation not implemented. Commits are local only: the session could not push (see below). |
 | M6 Simulation | done | 10 perturbations with label policies, 4 patterns, concept-drift streams, provenance. |
 | M7 Experiments | done | Persistent jobs, progress, cancellation, retries for deterministic types, interrupted-run recovery, artifacts, concurrency limits, optional MLflow (untested). |
 | M8 Stress testing | done | Real inference, trials, CIs, oracle relabelling. Internal models only. |
@@ -26,8 +27,8 @@ Last updated: 2026-11-27. Status values: **done** (implemented and tested),
 
 ## Test results (latest local run)
 
-ML engine 178 passed · backend 39 passed (PostgreSQL 16) · SDK 4 passed · frontend unit
-13 passed · Playwright E2E 1 passed.
+ML engine 211 passed · backend 48 passed (PostgreSQL 16) · SDK 4 passed · frontend unit
+18 passed · Playwright E2E 2 passed.
 
 ## Known technical debt
 
@@ -39,6 +40,7 @@ ML engine 178 passed · backend 39 passed (PostgreSQL 16) · SDK 4 passed · fro
 
 ## Exact next task
 
-Implement label-free performance estimation (confidence-based performance estimation for
-calibrated binary classifiers) in `ml_engine/performance/estimation.py`, clearly marked
-as *estimated* and validated against measured performance on the demo datasets.
+Push the label-free estimation commits (blocked in the development session by a 403 on
+`git push`), confirm CI is green, then add a label-shift detector for the estimator
+(black-box shift estimation from the reference confusion matrix), since executed
+validation showed prevalence shift on the fraud demo went unflagged.
