@@ -44,6 +44,8 @@ from ml_engine.performance.calibration import (
 
 MIN_ROWS = 30
 PREVALENCE_SHIFT_ABS = 0.05
+PREVALENCE_RATIO = 1.5  # relative check matters for rare classes
+PREVALENCE_MIN_ABS = 0.01
 SCORE_PSI_LIMIT = 0.2
 ASSUMPTIONS = [
     "Probabilities were calibrated on held-out labelled reference data.",
@@ -174,7 +176,11 @@ def estimate_accuracy(
     ref = profile["reference"]
     expected_prevalence = float(p_cal.mean())
     prevalence_shift = expected_prevalence - ref["positive_rate"]
-    if abs(prevalence_shift) > PREVALENCE_SHIFT_ABS:
+    ratio = expected_prevalence / max(ref["positive_rate"], 1e-9)
+    relative_shift = abs(prevalence_shift) > PREVALENCE_MIN_ABS and (
+        ratio > PREVALENCE_RATIO or ratio < 1 / PREVALENCE_RATIO
+    )
+    if abs(prevalence_shift) > PREVALENCE_SHIFT_ABS or relative_shift:
         warnings.append(
             f"Expected positive rate {expected_prevalence:.3f} differs from the "
             f"reference rate {ref['positive_rate']:.3f}; under label shift calibrated "
@@ -209,6 +215,7 @@ def estimate_accuracy(
         "expected_confusion": {"tp": exp_tp, "fp": exp_fp, "tn": exp_tn, "fn": exp_fn},
         "shift_checks": {
             "prevalence_shift": prevalence_shift,
+            "prevalence_ratio": ratio,
             "score_psi": score_psi,
             "reference_positive_rate": ref["positive_rate"],
         },
