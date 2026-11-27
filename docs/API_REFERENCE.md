@@ -33,6 +33,8 @@ under `/projects/{project_id}` and require the caller to own the project.
 | | `GET /datasets/versions/{vid}/profile`, `/preview`, `/schema-diff?against=` | inspection |
 | Monitoring | `POST /projects/{id}/drift`, `/data-quality`, `/performance` | synchronous analyses |
 | | `GET /analyses`, `/analyses/{aid}`, `/drift/history?feature=&detector=` | stored results |
+| Estimation | `POST/GET /projects/{id}/calibration-profiles`, `GET /calibration-profiles/{pid}` | fit and validate a calibrator on held-out labelled reference data (binary classifiers only); unsuitable data is stored with status `unavailable` |
+| | `POST/GET /projects/{id}/performance-estimates`, `GET /performance-estimates/{eid}` | label-free accuracy from a dataset version or a window of ingested predictions; `kind` is `estimated` or `unavailable`, never `measured`; measured accuracy on any labelled rows is returned separately; `reportable` is false for synthetic or test data |
 | Experiments | `POST /simulations`, `/stress-tests`, `/benchmarks`, `/forecasts`, `/explainability`, `/retraining` | queue lab runs (202) |
 | | `GET /experiments`, `/experiments/{eid}`, `/artifact`, `/vulnerability-map`, `/cells?scenario=&severity=`; `POST /experiments/{eid}/cancel` | status, results, drill-down, cancel |
 | Incidents | `GET /incidents`, `/incidents/{iid}`, `/events`; `POST /incidents/{iid}/transition`, `/notes` | lifecycle |
