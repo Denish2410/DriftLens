@@ -20,6 +20,7 @@ import {
   RefreshCcw,
   Settings,
   ShieldCheck,
+  Sigma,
   Sun,
   Swords,
   TrendingUp,
@@ -31,12 +32,13 @@ import { Spinner } from "../components/ui";
 import { useAuth } from "../hooks/useAuth";
 import { useProject } from "../hooks/useProjectData";
 
-const NAV = [
+const NAV: { to: string; label: string; icon: typeof Gauge; end?: boolean }[] = [
   { to: "overview", label: "Overview", icon: LayoutDashboard },
   { to: "models", label: "Model registry", icon: Boxes },
   { to: "datasets", label: "Dataset studio", icon: Database },
   { to: "drift", label: "Drift explorer", icon: Activity },
-  { to: "performance", label: "Performance", icon: Gauge },
+  { to: "performance", label: "Performance", icon: Gauge, end: true },
+  { to: "performance/estimated", label: "Estimated performance", icon: Sigma },
   { to: "quality", label: "Data quality", icon: ShieldCheck },
   { to: "simulation", label: "Simulation lab", icon: FlaskConical },
   { to: "stress", label: "Stress testing", icon: Zap },
@@ -100,10 +102,11 @@ export function AppLayout() {
               {project.data?.name ?? "Project"}
             </p>
             <nav aria-label="Project navigation" className="flex flex-col gap-0.5">
-              {NAV.map(({ to, label, icon: Icon }) => (
+              {NAV.map(({ to, label, icon: Icon, end }) => (
                 <NavLink
                   key={to}
                   to={`/p/${projectId}/${to}`}
+                  end={end}
                   onClick={() => setOpen(false)}
                   className={({ isActive }) =>
                     clsx(
