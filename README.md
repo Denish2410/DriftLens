@@ -27,13 +27,29 @@
 [Architecture](#-system-architecture) •
 [Quick Start](#-quick-start) •
 [Benchmarks](#-performance-benchmarks) •
-[Documentation](#-documentation)
+[Documentation](#-documentation) •
+[Future Roadmap](#-future-vision--ai-failure-intelligence)
 
 ---
 
 **Don't just monitor your models. Understand when, where, and why they fail.**
 
 </div>
+
+## 🚧 Development & Validation Status
+
+DriftLens is under active development. The existing capabilities below describe the current implementation as documented by the project. A comprehensive end-to-end validation of the entire application is still pending.
+
+| Status | Meaning |
+|:---|:---|
+| Documented implementation | Functionality described in the current project; not necessarily independently verified end to end |
+| Reported test result | A previously reported automated test result; not a guarantee of complete application correctness |
+| Validation pending | Requires comprehensive functional, statistical, integration or operational testing |
+| Planned | Proposed future functionality; not currently claimed as implemented |
+
+The reported test counts and benchmarks are historical project results, not a fresh verification or production-readiness certification. Future capabilities are explicitly separated from the existing feature inventory.
+
+---
 
 ## 📖 Overview
 
@@ -853,6 +869,84 @@ Label-free estimates, forecasting intervals, and experimental results must be in
 The name **DriftLens** is a working title. Several unrelated projects use similar names. The application name is configurable through `DRIFTLENS_APP_NAME`.
 
 📚 [Detailed Limitations](docs/LIMITATIONS.md)
+
+---
+
+## 🔭 Future Vision — AI Failure Intelligence
+
+DriftLens aims to evolve from a reliability workbench into an AI Failure Intelligence Platform that can discover hidden model weaknesses, anticipate degradation, investigate possible causes, evaluate corrective actions and validate candidate models before deployment.
+
+> **Roadmap status: planned.** Everything in this section is proposed future work. No implementation, benchmark, research result or delivery date is claimed. Priorities are provisional and depend on validation of the existing platform.
+
+### Planned Core Capabilities
+
+| Proposed module | Planned functionality | Intended validation |
+|:---|:---|:---|
+| Autonomous Failure Discovery | Budget-aware Bayesian and evolutionary search for realistic perturbations, feature interactions and reproducible failure scenarios | Compare against random and grid search on held-out scenarios |
+| Model Digital Twin | Versioned simulations of feature dependencies, temporal behavior and plausible operating environments | Evaluate fidelity against held-out observations; report scenario assumptions |
+| Failure Early Warning | Estimate future performance-threshold violation risk using drift, quality and performance history | Temporal backtesting, calibration, false alarms and warning lead time |
+| Counterfactual Investigation | Constraint-aware minimal input changes, sensitivity and alternative predictions | Check feasibility, prediction validity and stability; avoid causal claims |
+| Automated Failure Slice Discovery | Discover hidden low-performing subgroups and feature combinations | Minimum support, multiple-testing correction and held-out confirmation |
+| Model Repair Laboratory | Compare retraining, recalibration, threshold tuning, feature removal, reweighting and robust training | Evaluate candidate repairs on independent data, including robustness and regressions |
+| Uncertainty Intelligence | Conformal prediction, ensemble disagreement, out-of-distribution detection and abstention | Coverage, calibration and risk-coverage evaluation under explicit assumptions |
+| ML Security Testing | Authorized adversarial robustness, synthetic poisoning and backdoor experiments, privacy leakage and extraction-risk assessment | Isolated test environments, reproducible threat models and documented limits |
+| Fairness Drift Monitoring | Temporal subgroup disparities, demographic parity, equalized odds, equal opportunity and calibration | Sample support, uncertainty, privacy and authorized sensitive-attribute use |
+| LLM & RAG Reliability | Prompt and embedding drift, groundedness, retrieval quality, consistency, safety and version regression | Curated evaluation datasets, human-reviewed samples and evaluator limitations |
+| Model Reliability Passport | Versioned model evidence, dataset lineage, checksums, operating limits and release recommendations | Trace every assessment to measured evidence; mark unavailable results |
+| Reliability CI/CD Gateway | CLI and configurable model release policies for performance, robustness, calibration and subgroup regression | Deterministic exit codes, reproducible checks and explicit missing-evidence policies |
+
+### Extended Roadmap
+
+| Area | Planned enhancements |
+|:---|:---|
+| Drift intelligence | Adaptive thresholds, drift fingerprinting, compound drift investigation, custom detector plugins |
+| Experimentation | Historical incident replay, experiment sharing, champion-challenger testing, shadow evaluation |
+| Learning and data | Active learning, dataset leakage detection, online learning evaluation |
+| Investigation | Business impact estimation, causal investigation under explicit assumptions |
+| Model coverage | Computer vision and NLP monitoring, model compression and quantization evaluation |
+| Integrations | Prometheus metrics, Slack and webhook alerts |
+| Reporting | Natural-language investigation grounded in computed evidence, automated research reports |
+
+### Proposed Future Architecture
+
+```mermaid
+flowchart TD
+    A[Model and Data Ingestion] --> B[Observe: Drift, Performance, Quality, Fairness]
+    B --> C[Investigate: Slices, Counterfactuals, Explanations]
+    C --> D[Anticipate: Digital Twin, Failure Risk, Uncertainty]
+    D --> E[Challenge: Autonomous Search, Stress and Security Tests]
+    E --> F[Improve: Repair Lab and Candidate Comparison]
+    F --> G[Validate: Reliability Passport and Release Gateway]
+    G --> H{Policy satisfied?}
+    H -->|Yes| I[Eligible for Human-approved Release]
+    H -->|No or insufficient evidence| C
+    I --> B
+```
+
+This is a conceptual future architecture, not the current system architecture.
+
+### Research Objectives
+
+- Can automated search discover reproducible failures more efficiently than fixed stress-test grids?
+- Which monitoring signals provide reliable advance warning of actual performance degradation?
+- Can hidden failure slices generalize to independent datasets and later time windows?
+- Which repair strategies improve robustness without unacceptable performance or fairness regressions?
+- How reliable are uncertainty estimates and simulated operating environments under distribution shift?
+- Can evidence-based release policies prevent measurable model regressions?
+
+### Validation Before Expansion
+
+- Reproduce existing automated tests and benchmarks in a clean environment.
+- Validate complete browser, API, SDK, ingestion, training, monitoring and reporting workflows.
+- Review statistical assumptions, edge cases, data leakage and experiment reproducibility.
+- Verify authorization, project isolation, job recovery, persistence and resource limits.
+- Record verified results, known failures and limitations before promoting any capability to stable status.
+
+### Provisional Priority
+
+After baseline validation, prioritize autonomous failure discovery, automated failure slice discovery, the model repair laboratory, uncertainty intelligence and the reliability CI/CD gateway. Remaining modules are longer-term research and engineering directions, not delivery commitments.
+
+All future work must preserve the project's distinction between measured, estimated, unavailable and unmeasured results. No fabricated metrics, unsupported causal claims or automatic production deployment of unvalidated models.
 
 ---
 
